@@ -2,4 +2,4 @@ To run PIAs web interface, you need to have a running Java webserver (e.g. Tomca
 
 ## Compiling a PIA XML
 
-## Analysing a Compilation
+## Analysing a compilation
