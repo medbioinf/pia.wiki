@@ -1,0 +1,1 @@
+To run PIA in KNIME, download the [[KNIME nodes]] (or create them yourself, for this you need the [GenericKnimeNodes](https://github.com/genericworkflownodes/GenericKnimeNodes). Copy the files of the KNIME nodes into the KNIME dropin folder and restart KNIME.
