@@ -1,25 +1,39 @@
 Welcome to the PIA-Wiki.
 
-To run PIA, some [[dependencies|Dependencies]] are needed.
+PIA is a toolbox for MS based protein inference and identification analysis.
 
-For all of the following methods to call PIA, make sure to allow a big enough amount of memory with the Java argument -Xmx, e.g.
->java -Xmx6G -jar pia.jar ...
+PIA allows you to inspect the results of common proteomics spectrum
+identification search engines, combine them and conduct statistical analyses.
+The main focus of PIA lays on the integrated inference algorithms, i.e.
+concluding the proteins from a set of identified spectra.
 
-## Running PIA via the command line
-Compiling files into PIA XML:
->java -cp pia.jar de.mpc.pia.intermediate.compiler.PIACompiler -infile /path/to/searchengine/result [-infile /path/to/searchengine/result2...] -name "name of compilation" -outfile /path/to/compilation.pia.xml
+## PIA in a nutshell
+Most search engines for protein identification in MS/MS experiments return
+protein lists, although the actual search yields a set of peptide spectrum
+matches (PSMs). The step from PSMs to proteins is called “protein inference”.
+If a set of identified PSMs supports the detection of more than one protein in
+the searched database (“protein ambiguity”), usually only one representative
+accession is reported. These representatives may differ according to the used
+search engine and settings. Thus the protein lists of different search engines
+generally cannot be compared with one another. PSMs of complementary search
+engines are often combined to enhance the number of reported proteins or to
+verify the evidence of a peptide, which is improved by detection with distinct
+algorithms.
 
-Running an analysis with prior defined [[parameterfile XML]]:
-> java -jar pia.jar -infile /path/to/compilation.pia.xml -paramFile /path/to/pia_pipeline.xml -psmExport /path/to/export-psms.mzTab mzTab
+We developed an algorithm suite written in Java, including a fully
+parametrisable web-interface (using JavaServer Faces), which combines PSMs from
+different experiments and/or search engines, and reports consistent and thus
+comparable results. None of the parameters for the inference, like filtering or
+scoring, are fixed as in prior approaches, but held as flexible as possible, to
+allow for any adjustments needed by the user.
 
-This example exports on the PSM level to mzTab.
-Further instruction to come under [[PIA command line]].
+PIA can be called via the command line, via
+[GenericKnimeNodes](https://github.com/genericworkflownodes/GenericKnimeNodes) in
+KNIME or using the JavaServer Faces web-interface.
 
 
-## Running PIA via the web interface
-To run PIAs web interface, you need to have a running Java webserver (e.g. Tomcat, not tested on Glassfish).
-Deploy the pia.war on your webserver and edit the [[pia.properties]] file in PIA/config/.
-
-
-## Runing PIA via KNIME
-To run PIA in KNIME, download the [[KNIME nodes]] (or create them yourself, for this you need the [GenericKnimeNodes](https://github.com/genericworkflownodes/GenericKnimeNodes). Copy the files of the KNIME nodes into the KNIME dropin folder and restart KNIME.
+## For Users
+### How to run PIA
+* [[Running PIA via the command line]]
+* [[Running PIA via the web interface]]
+* [[Runing PIA via KNIME]]
