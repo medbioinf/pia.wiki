@@ -38,4 +38,7 @@ KNIME or using the JavaServer Faces web-interface.
 * [[Running PIA via the web interface]]
 * [[Runing PIA via KNIME]]
 
-### [[Dependencies]]
+### Dependencies
+List of [[dependencies|Dependencies]] to run PIA
+
+
