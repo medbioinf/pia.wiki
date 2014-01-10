@@ -26,10 +26,11 @@ Path to the input file. This can be called multiple times to compile more than o
 
 To tell PIA explicitly to parse a given file in a specific format, you can give the format after the path seperated by a semicolon (";"). Possible parsing formats are idxml (OpenMS idXML), mascot (Mascot DAT file), mzid (MzIdentML), tandem (X!Tandem result XML) and thermo (Thermo's MSF file, i.e. ProteomeDiscoverer result file).
 
-### Running an analysis
+### Running an analysis with a parameter file
 The command line allows you to execute almost every supported analysis via prior defined pipeline. These pipelines are saved in a [[parameterfile XML]] and allows a fast, scripted way to run the same operations on different files. Additionally to the infile (the PIA XML), the parameter file must be given. To see any results, these must be exported on one or more of either the PSM, peptide or protein level. The following example exports on the PSM level into mzTab-format.
 > java -jar pia.jar -infile /path/to/compilation.pia.xml -paramFile /path/to/pia_pipeline.xml -psmExport /path/to/export-psms.mzTab mzTab
 
 Calling the pia.jar automatically uses the class "de.mpc.pia.modeller.PIAModeller", which could additionally be stated by Java's cp argument.
 
-### Command line analysis parameters
+#### Command line parameters
+Go [[here|List of PIAModeller command line parameters]] to see a list of all available command line parameters.
