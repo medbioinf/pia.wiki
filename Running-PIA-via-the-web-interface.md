@@ -45,4 +45,8 @@ This step lets you review your settings so far and choose the [[protein inferenc
 After the inference is completed (this may take a moment), you are presented with a list of proteins. For a more thorough inspection of the data and export into a standard format, you should switch to the advanced mode.
 
 ### Advanced Mode
-The advanced mode lets you inspect all information and adjust all settings of a PIA analysis.
+The advanced mode lets you inspect all information and adjust all settings of a PIA analysis. This mode is, like PIA in overall, arranged in three layers, the PSMs, peptides and proteins. The "general settings" can be applied from all three levels. The "PSM Viewer" and the "Peptide Viewer" allow to either inspect the results of all files combined or just inspect a single file. Links for browsing the input files are below the switches for the viewer. 
+
+#### General Settings
+In the general settings you can select whether PSM sets should be created and whether modifications are used to discern peptides. Additionally, a listing of the values used for PSM set calculation is displayed. 
+
