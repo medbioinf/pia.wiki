@@ -22,7 +22,7 @@ Between this step and the next the PSM FDR is calculated. It is possible to disc
 
 PIA uses a basic q-value and the FDR score as described in [[this|http://dx.doi.org/10.1002/pmic.200800473]] article. The settings for FDR estimation can either be set for all input files of the compilation at once or for each file separately.
 
-The first setting is the way, how PIA should discern decoy results from targets. A common way is to attach a prefix or suffix to the database accession (eg. "rev_"). If you have something like this, use the "accession pattern" setting and configure the "Decoy pattern" accordingly. The pattern is a basic regular expression, so if you use a prefix like "rev_" for your decoys, just type in "rev_.*". (Do not forget the ".*" meaning everything afterwards. If you have a suffix like "_DECOY" you should use ".*_DECOY" instead as decoy pattern.)
+The first setting is the way, how PIA should discern decoy results from targets. A common way is to attach a prefix or suffix to the database accession (eg. "rev\_"). If you have something like this, use the "accession pattern" setting and configure the "Decoy pattern" accordingly. The pattern is a basic regular expression, so if you use a prefix like "rev\_" for your decoys, just type in "rev\_.\*". (Do not forget the ".\*" meaning everything afterwards. If you have a suffix like "\_DECOY" you should use ".\*\_DECOY" instead as decoy pattern.)
 
 Some search engines allow an automatic decoy database search. If you searched with this option and PIA detected the corresponding decoy identifications, select the "by searchengine" option.
 
