@@ -7,6 +7,14 @@ The "New Project" site presents you with the opportunity to enter a name for the
 
 Via "Add local file" you can upload any [[supported search engine result|Supported search engine results]] file. After adding your files with the file browser click on "Upload" to start the upload process. After the upload completes, your files will be listed on the left. Here you can give each file a name for easier usage during the analysis. The type of the file will be guessed during upload. If the guessed type differs from the original type, please set it to the correct value.
 
-If all your files are uploaded and you double checked all names and types, click on "Start compilation" to start the compilation process. This may take some time, depending on the number and complexity of PSMs in the result files.
+If all your files are uploaded and you double checked all names and types, click on "Start compilation" to start the compilation process. This may take some time, depending on the number and complexity of PSMs in the result files. After the compilation is finished, it will appear under "Projects".
 
 ## Analysing a compilation
+Under "Projects" you will be presented with a list of all compiled PIA projects on the server. Here you also have the choice to analyse your data using the wizard mode, which will guide you through the analysis and is intended for new PIA users and basic operations, or using the advanced mode, which directly gives you all the possibilities of a PIA analysis. To start the wizard mode, simply click on "Open Project" next to the name of your project. Or click on the "Advanced mode" to bring you to the more complex mode.
+
+Again: new users should start with the wizard mode to get a grip of PIA. It also gives you the possibility to switch to the advanced mode at any time.
+
+### The Wizard
+
+
+### Advanced Mode
