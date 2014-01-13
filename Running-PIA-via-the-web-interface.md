@@ -38,5 +38,10 @@ In this step you can choose, whether peptides should be discerned by their modif
 
 Additionally to this parameter, you are presented with similar numbers as in the PSM overview and a pie chart for each run and the overview, showing the distribution of identifications per peptide.
 
+#### Step 4/5: Protein Inference
+This step lets you review your settings so far and choose the [[protein inference method|Protein Inference Methods]]. Additionally to the method, you can also choose, which score the inference method should use as base score. If the (Combined) FDR Score was calculated, usually this should be used. Using the (Combined) FDR Score also adds an inference filter, which allows only PSMs beneath the prior set FDR threshold.
+
+#### Step 5/5: Review Proteins
+After the inference is completed (this may take a moment), you are presented with a list of proteins. For a more thorough inspection of the data and export into a standard format, you should switch to the advanced mode.
 
 ### Advanced Mode
