@@ -33,4 +33,4 @@ The command line allows you to execute almost every supported analysis via prior
 Calling the pia.jar automatically uses the class "de.mpc.pia.modeller.PIAModeller", which could additionally be stated by Java's cp argument.
 
 #### Command line parameters
-Go [[here|List of PIAModeller command line parameters]] to see a list of all available command line parameters.
+Have a look [[here|List of PIAModeller command line parameters]] to see a list of all available command line parameters.
