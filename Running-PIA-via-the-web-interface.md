@@ -50,3 +50,4 @@ The advanced mode lets you inspect all information and adjust all settings of a 
 #### General Settings
 In the general settings you can select whether PSM sets should be created and whether modifications are used to discern peptides. Additionally, a listing of the values used for PSM set calculation is displayed. 
 
+#### PSM Viewer
