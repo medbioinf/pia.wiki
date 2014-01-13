@@ -45,3 +45,4 @@ This step lets you review your settings so far and choose the [[protein inferenc
 After the inference is completed (this may take a moment), you are presented with a list of proteins. For a more thorough inspection of the data and export into a standard format, you should switch to the advanced mode.
 
 ### Advanced Mode
+The advanced mode lets you inspect all information and adjust all settings of a PIA analysis.
