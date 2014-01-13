@@ -30,4 +30,7 @@ As some search engines do not only report the best, but also all or some other i
 
 The "main" score of the used search engines will be preselected by PIA for the base score for FDR estimation. If you want any other score or PIA did not now the score (yet), you can shoose any score to be preferred. PIA will use the top most valid score for FDR estimation for each input file.
 
+#### Step 2/5: Review PSM data
+This step lets you review the PSM data and especially the FDR estimation. For this, you are presented with some basic numbers, a histogram displaying the distribution of the divergence between theoretical and measured peptide masses and a pie chart, showing you the distribution of the number of identifications per PSM set. If the FDR was calculated, the PPM histogram and the pie chart are calculated using the PSMs below the prior set FDR threshold only.
+
 ### Advanced Mode
