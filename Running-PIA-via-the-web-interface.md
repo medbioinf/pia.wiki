@@ -15,6 +15,19 @@ Under "Projects" you will be presented with a list of all compiled PIA projects 
 Again: new users should start with the wizard mode to get a grip of PIA. It also gives you the possibility to switch to the advanced mode at any time.
 
 ### The Wizard
+The wizard guides you through an analysis by recommending settings and executing default actions. The wizard is arranged in separate steps which roughly correspond to the three layers of a PIA analysis (PSMs, peptides and proteins) and some additional review steps. At the current state, PIA assumes for FDR estimation that the spectrum identifications were performed against a concatenated database containing targets and any kind of decoys (shuffled, reversed, random ...). An automatically generated decoy database (as e.g. by a Mascot search) is also ok, if the decoy identifications are included into the result file. If you don't need FDR estimation, because of any prior validation, you don't need to bother with the decoys.
 
+#### Step 1/5: calculate PSM FDR
+Between this step and the next the PSM FDR is calculated. It is possible to discard identifications which are below a certain quality threshold, whose value can be set with the "FDR threshold". Additionally, it can be set whether PIA should create PSM sets. These sets are used to combine the spectra identifications from different search engines for the same spectra. If you want to combine the results of different MS runs, you can deactivate the PSM creation.
+
+PIA uses a basic q-value and the FDR score as described in [[this|http://dx.doi.org/10.1002/pmic.200800473]] article. The settings for FDR estimation can either be set for all input files of the compilation at once or for each file separately.
+
+The first setting is the way, how PIA should discern decoy results from targets. A common way is to attach a prefix or suffix to the database accession (eg. "rev_"). If you have something like this, use the "accession pattern" setting and configure the "Decoy pattern" accordingly. The pattern is a basic regular expression, so if you use a prefix like "rev_" for your decoys, just type in "rev_.*". (Do not forget the ".*" meaning everything afterwards. If you have a suffix like "_DECOY" you should use ".*_DECOY" instead as decoy pattern.)
+
+Some search engines allow an automatic decoy database search. If you searched with this option and PIA detected the corresponding decoy identifications, select the "by searchengine" option.
+
+As some search engines do not only report the best, but also all or some other identifications for a spectrum, the option "used identifications" allows you to select either only the top identification for a spectrum (if more than one identification has the best score, then all with the best score are used) or use all identifications. If only the best identifications are used, all other PSMs will not get a valid FDR score and are therefore neglected in further steps.
+
+The "main" score of the used search engines will be preselected by PIA for the base score for FDR estimation. If you want any other score or PIA did not now the score (yet), you can shoose any score to be preferred. PIA will use the top most valid score for FDR estimation for each input file.
 
 ### Advanced Mode
