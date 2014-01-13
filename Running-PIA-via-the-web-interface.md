@@ -33,4 +33,10 @@ The "main" score of the used search engines will be preselected by PIA for the b
 #### Step 2/5: Review PSM data
 This step lets you review the PSM data and especially the FDR estimation. For this, you are presented with some basic numbers, a histogram displaying the distribution of the divergence between theoretical and measured peptide masses and a pie chart, showing you the distribution of the number of identifications per PSM set. If the FDR was calculated, the PPM histogram and the pie chart are calculated using the PSMs below the prior set FDR threshold only.
 
+#### Step 3/5: Peptides
+In this step you can choose, whether peptides should be discerned by their modifications or not. This is usually turned off, as at the moment there are few databases containing modification site information for proteins.
+
+Additionally to this parameter, you are presented with similar numbers as in the PSM overview and a pie chart for each run and the overview, showing the distribution of identifications per peptide.
+
+
 ### Advanced Mode
