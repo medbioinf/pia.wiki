@@ -13,3 +13,5 @@ For the PIA web interface, the following additional dependencies are needed:
 * JSF (Tested with Mojarra 2.1.10, which is recommended for RichFaces)
 * JSTL (1.2)
 * RichFaces (4.3.2)
+
+Please contact us, if PIA should not run, despite all dependencies listed here are satisfied.
