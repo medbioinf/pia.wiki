@@ -14,4 +14,6 @@ For the PIA web interface, the following additional dependencies are needed:
 * JSTL (1.2)
 * RichFaces (4.3.2)
 
+If you want to be able to see the visualizations of the PIA trees, i.e. the structure of the PSMs, peptides and proteins/accessions, you need dot/graphviz (http://www.graphviz.org/), which is accessible by the web server.
+
 Please contact us, if PIA should not run, despite all dependencies listed here are satisfied.
