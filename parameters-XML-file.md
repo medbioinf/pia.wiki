@@ -4,7 +4,7 @@ Though in principle such a pipeline could be created by hand, we recommend the u
 
 ## Example pipeline
 
-The following example explains most of the basic parameters. It could be used for an analysis of Mascot and X!Tandem results of the same MGF file(s).
+The following example explains most of the basic parameters. It could be used for an analysis of Mascot and X!Tandem results of the same MGF file(s) (`PSMCreatePSMSets` is set to yes). The FDR for all PSMs is calculated (`PSMCalculateAllFDR`), given that a decoy entry starts with an "s" (regular expression "s.*" in `PSMSetAllDecoyPattern`) and uses the Mascot ion score and the X!Tandem expectation as base scores (`PSMAddPreferredFDRScore`). Only the best identification per spectra is used (`PSMSetAllTopidentificationsForFDR` is set to 1). Afterwards the Combined FDR Scores for all PSM sets are calculated (`PSMCalculateCombinedFDRScore`). Modifications should not be considered during peptide creation (`PeptideConsiderModifications`). For the protein inference, a filter is set (`ProteinAddInferenceFilter`) allowing only PSM sets with Combined FDR Score less or equal (LEQ, for a list of all allowed parameters see [[Filter Comparators]]) 0.01 to be used. Finally, the protein inference is run (`ProteinInfereProteins`) using the [[Spectrum Extractor]], [[multiplicative scoring|Scoring methods]] and the best Combined FDR Score (on PSM level) of each peptide.
 
     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
       <tool docurl="http://www.medizinisches-proteom-center.de" name="pipeline" version="0.1.23">
