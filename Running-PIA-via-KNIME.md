@@ -13,4 +13,6 @@ Additionally you need a compiled version of PIA with its dependencies (also down
 ## Compiling search results into a PIA-XML file
 To compile search results into a PIA-XML file, simply use the `PIACompiler` node (found in PIA/general). If your searches are already done, the node needs a GenericKnimeNodes/IO `InputFile(s)` for input. 
 
+![PIACompiler](KNIME_compiler.png)
+
 You can also connect the output of searches performed by OpenMS, for this use the output of 
