@@ -9,3 +9,8 @@ Before the first run, you need to connect the PIA nodes to executables. These ar
 
 Additionally you need a compiled version of PIA with its dependencies (also downloadable on the [releases page](https://github.com/mpc-bioinformatics/pia/releases), the tar.gz file which is NOT the source code). In **every PIA node** you use, you have to set the `classpath` in the advanced parameters to the location of the "pia.jar" file. Apologies for these inconveniences, but we are working on an easier solution. another param, which should be checked for each node, is the maximal allowed memory. This is set in the `vmsettings` param by e.g. "-Xmx8G" allowing 8G of RAM.
 
+
+## Compiling search results into a PIA-XML file
+To compile search results into a PIA-XML file, simply use the `PIACompiler` node (found in PIA/general). If your searches are already done, the node needs a GenericKnimeNodes/IO `InputFile(s)` for input. 
+
+You can also connect the output of searches performed by OpenMS, for this use the output of 
