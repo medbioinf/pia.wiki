@@ -10,11 +10,13 @@ If all went good, you will see the [[PIA octopus|Why is PIA an octopus?]] on the
 
 Before the first run, you need to connect the PIA nodes to executables. These is the Java runtime for **all** nodes (i.e. `/usr/bin/java` or `C:\Program Files (x86)\Java\jre7\bin\java.exe`, under windows you can also use the Java runtime shipped with KNIME found in `PATH_TO_KNIME\jre\bin\java.exe`).
 
-Additionally you need a compiled version of PIA with its dependencies (also downloadable on the [releases page](https://github.com/mpc-bioinformatics/pia/releases), the tar.gz file which is NOT the source code). In **every PIA node** you use, you have to set the `classpath` in the advanced parameters to the location of the "pia.jar" file. Apologies for these inconveniences, but we are working on an easier solution. another param, which should be checked for each node, is the maximal allowed memory. This is set in the `vmsettings` param by e.g. "-Xmx8G" allowing 8G of RAM.
+Additionally you need a compiled version of PIA with its dependencies (also downloadable on the [releases page](https://github.com/mpc-bioinformatics/pia/releases), the tar.gz file which is NOT the source code). In **every PIA node** you use, you have to set the `classpath` in the advanced parameters to the location of the "pia.jar" file. Apologies for these inconveniences, but we are working on an easier solution. Another important param, which should be checked for each node, is the maximal allowed memory. This is set in the `vmsettings` param by e.g. "-Xmx8G" allowing 8G of RAM.
 
 
 ## Compiling search results into a PIA-XML file
 To compile search results into a PIA-XML file, simply use the `PIACompiler` node (found in PIA/general). If your searches are already done, the node needs a GenericKnimeNodes/IO `InputFile(s)` for input and either a `OutputFile` or `OutputFolder` as shown in the picture below, or direct pipelining into another node.
+
+Be aware that this node could need a high amount of RAM, depending on the input files. Set the `vmsettings` param accordingly!
 
 ![PIACompiler with files from prior searches](KNIME_compiler.png)
 
@@ -37,6 +39,8 @@ In the following a common pipeline for the protein inference is shown.
 ## Executing the pipeline and exporting data
 
 The `PIAExport` node node needs as input a PIA XML file, either a saved file or directly form the `PIACompiler`, and a PIA parameters XML file. One node supports export to the three levels of the PIA analysis (PSMs, peptides and proteins). For each of these levels a format can be chosen (mzIdenML, mzTab or CSV) and also the output of each level must be connected to either a `Output File` or `Output Folder` to create a respective export (for most analyses only one export is used). There can be only one export per level. If you, for example, need a separate export for each input file on PSM level, you need to create an `PIAExport` node for each of these.
+
+Be aware that this node could need a high amount of RAM, depending on the input files. Set the `vmsettings` param accordingly!
 
 In the following the parameters of the Export are explained in more detail:
 
