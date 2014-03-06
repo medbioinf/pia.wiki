@@ -22,7 +22,7 @@ Run after: -
 | parameter     | explanation
 |---------------|----------------
 | fileID        | filter either on the PSMSets (0) or only a given input file (1, 2, ...)
-| filtername    | see [[PSM level filters]]
+| filtername    | the short name of an [[PSM level filters]], e.g. "charge_filter"
 | comparison    | the short value of any of the [[filter comparators]], must be applicable to the filter
 | value         | the comparison argument
 | negate        | whether the filter should be negated (i.e. return true, if comparison returns false)
