@@ -17,7 +17,7 @@ For score filtering, see [[Score Filters]].
 | File names           | psm_file_list_filter         | literal_list | filters against the file names, the PSMs are in
 | Missed cleavages     | psm_missed_cleavages_filter  | numerical    | 
 | Modifications        | psm_modifications_filter     | modification | 
-| Identification rank  | psm_rank_filter              | numerical    | filters against the rank, if a search engine returns more than one PSM per spectrum
+| Rank                 | psm_rank_filter              | numerical    | filters against the rank, which must be calculated before
 | Sequence             | psm_sequence_filter          | literal      | filters against the amino acid sequence
 | Unique               | psm_unique_filter            | boolean      | a PSM is considered "unique", if it has only one accession in the database
 | Source ID            | source_id_filter             | literal      | filters against the source ID, not each search engine and peak file combination return valid source IDs!
