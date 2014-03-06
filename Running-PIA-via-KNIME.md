@@ -1,4 +1,7 @@
-PIA is tested to run with KNIME 2.7.2. If you know, that it runs on a later version, please inform us.
+Running PIA via KNIME is not as comfortable as running the web interface, but has some advantages when you need to apply the same steps to a number of PIA compilations or want to run a once set up workflow again and again. The downside of this is, that you need to run KNIME and PIA on a desktop computer or workstation instead of a (more powerful) server.
+
+PIA is tested to run with KNIME 2.7.2.
+If you know, that it runs on a later version, please inform us.
 
 ## Setup
 To run PIA in KNIME, download the KNIME nodes (gkn_de.mpc.pia_VERSION.jar) from the [releases page](https://github.com/mpc-bioinformatics/pia/releases) or create them yourself. For the latter you need the [GenericKnimeNodes](https://github.com/genericworkflownodes/GenericKnimeNodes). Copy the jar file containing the KNIME nodes into the KNIME dropin folder and restart KNIME. You also need the jar file for the GenericKnimeNodes in the dropins folder. These you either need to build yourself (please see the [github pages of GKN](https://github.com/genericworkflownodes/GenericKnimeNodes) for how to compile them), or you install them alongside the OpenMS nodes as explained on the [OpenMS 1.10 release page](http://open-ms.sourceforge.net/openms-1-10-released/).
@@ -23,4 +26,28 @@ As a side-node, you could also merge already performed searches with searches fr
 
 
 ## Creating a pipeline
-In this step a [[parameters XML file]] is created, which later will be applied to the PIA compilation.
+In this step a [[parameters XML file]] is created, which later will be applied to the PIA compilation. This always has to start with a `PIAGeneratePipelineXML` to initialize the XML file. Afterwards you can add filters or the execution points for other actions to the pipeline. The nodes will be executed in the order given in the pipeline - this is especially important when for example setting a decoy pattern and executing the FDR calculation, which should be afterwards. The pipeline execution does not export any data, for this the `PIAExport` node is needed, but only manipulates the date before the actual execution. Still, the pipeline creation in KNIME and thus all nodes except `PIACompiler` and `PIAExport` only create respectively enhance an XML file with parameters, the execution and the export is handled by the `PIAExport` node.
+
+Click on the following link for an [[overview of PIA KNIME nodes||Overview of PIA KNIME nodes]] .
+
+In the following a common pipeline for the protein inference is shown.
+![KNIME pipeline for protein inference by PIA](KNIME_pipeline_example.png)
+
+
+## Executing the pipeline and exporting data
+
+The `PIAExport` node node needs as input a PIA XML file, either a saved file or directly form the `PIACompiler`, and a PIA parameters XML file. One node supports export to the three levels of the PIA analysis (PSMs, peptides and proteins). For each of these levels a format can be chosen (mzIdenML, mzTab or CSV) and also the output of each level must be connected to either a `Output File` or `Output Folder` to create a respective export (for most analyses only one export is used). There can be only one export per level. If you, for example, need a separate export for each input file on PSM level, you need to create an `PIAExport` node for each of these.
+
+In the following the parameters of the Export are explained in more detail:
+
+| parameter           | explanation
+|---------------------|--------------------------------------
+| format              | choose the format of the export (mzIdentML, mzTab, CSV)
+| fileID              | for the PSM and peptide level you can choose to export either all data (0) or only the data from one distinct input file (1, 2,...) 
+| spectralCount       | choosing this in the PSM level creates a single line for each PSM's accession (only in CSV export)
+| oneAccessionPerLine | similar to spectralCount, but on peptide and protein level exports
+| exportPSMs          | also export single PSM information (some formats do this always)
+| exportPSMSets       | also export PSM set information (some formats do this always)
+| exportPeptides      | also export peptide information (some formats do this always)
+
+
