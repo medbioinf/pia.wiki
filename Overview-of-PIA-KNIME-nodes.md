@@ -22,7 +22,7 @@ Run after: -
 | parameter     | explanation
 |---------------|----------------
 | fileID        | filter either on the PSMSets (0) or only a given input file (1, 2, ...)
-| filtername    | the short name of an [[PSM level filters]], e.g. "charge_filter", see also [[score filters]]
+| filtername    | the short name of a [[PSM level filters]], e.g. "charge_filter", see also [[score filters]]
 | comparison    | the short value of any of the [[filter comparators]], must be applicable to the filter
 | value         | the comparison argument
 | negate        | whether the filter should be negated (i.e. return true, if comparison returns false)
@@ -86,3 +86,29 @@ Sets the number of top identifications per spectra used by the FDR calculation. 
 | parameter                     | explanation
 |-------------------------------|----------------
 | number of top identifications | number of top identifications per spectrum used
+
+
+## Peptide nodes
+
+### PeptideAddFilter
+This node adds a filter on the peptide level. can be called more than once to add more filters. These filters are used for export only and not during the protein inference.
+
+Run before: `PIAExport`
+
+Run after: -
+
+| parameter     | explanation
+|---------------|----------------
+| fileID        | filter either on the peptides of all files (0) or only a given input file (1, 2, ...)
+| filtername    | the short name of a [[peptide level filters]], e.g. "sequence_list_filter", see also [[score filters]]
+| comparison    | the short value of any of the [[filter comparators]], must be applicable to the filter
+| value         | the comparison argument
+| negate        | whether the filter should be negated (i.e. return true, if comparison returns false)
+
+
+### PeptideConsiderModifications
+Sets whether modifications should be considered to distinguish peptides. Per default only the sequence is taken into account.
+
+| parameter              | explanation
+|------------------------|----------------
+| consider modifications | whether modifications should be considered for peptide inference
