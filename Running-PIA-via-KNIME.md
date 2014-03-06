@@ -20,3 +20,7 @@ You can also connect the output of searches performed by OpenMS. For this use th
 ![PIACompiler with files from OpenMS workflow](KNIME_compiler_openms.png)
 
 As a side-node, you could also merge already performed searches with searches from an OpenMS workflow.
+
+
+## Creating a pipeline
+In this step a [[parameters XML file]] is created, which later will be applied to the PIA compilation.
