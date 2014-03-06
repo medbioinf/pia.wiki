@@ -30,7 +30,7 @@ As a side-node, you could also merge already performed searches with searches fr
 ## Creating a pipeline
 In this step a [[parameters XML file]] is created, which later will be applied to the PIA compilation. This always has to start with a `PIAGeneratePipelineXML` to initialize the XML file and give the pipeline a name. Afterwards you can add filters or the execution points for other actions to the pipeline. The nodes will be executed in the order given in the pipeline - this is especially important when for example setting a decoy pattern and executing the FDR calculation, which should be afterwards. The pipeline execution does not export any data, for this the `PIAExport` node is needed, but only manipulates the date before the actual execution. Still, the pipeline creation in KNIME and thus all nodes except `PIACompiler` and `PIAExport` only create respectively enhance an XML file with parameters, the execution and the export is handled by the `PIAExport` node.
 
-Click on the following link for an [[overview of PIA KNIME nodes|Overview of PIA KNIME nodes]] .
+Click on the following link for an [[overview of PIA KNIME nodes]] .
 
 In the following a common pipeline for the protein inference is shown.
 ![KNIME pipeline for protein inference by PIA](KNIME_pipeline_example.png)
