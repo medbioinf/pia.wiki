@@ -38,7 +38,9 @@ In the following a common pipeline for the protein inference is shown.
 
 ## Executing the pipeline and exporting data
 
-The `PIAExport` node node needs as input a PIA XML file, either a saved file or directly form the `PIACompiler`, and a PIA parameters XML file. One node supports export to the three levels of the PIA analysis (PSMs, peptides and proteins). For each of these levels a format can be chosen (mzIdenML, mzTab or CSV) and also the output of each level must be connected to either a `Output File` or `Output Folder` to create a respective export (for most analyses only one export is used). There can be only one export per level. If you, for example, need a separate export for each input file on PSM level, you need to create an `PIAExport` node for each of these.
+The `PIAExport` node node needs as input a PIA XML file, either a saved file or directly form the `PIACompiler`, and a PIA parameters XML file. One node supports export to the three levels of the PIA analysis (PSMs, peptides and proteins). For each of these levels a format can be chosen (mzIdenML, mzTab or CSV) and also the output of each level must be connected to either a `Output File` or `Output Folder` to create a respective export (for most analyses only one export is used).
+
+There can be only one export per level. If you, for example, need a separate export for each input file on PSM level, you need to create an `PIAExport` node for each of these. If you don't wan to export a specific level, keep the format set to empty.
 
 Be aware that this node could need a high amount of RAM, depending on the input files. Set the `vmsettings` param accordingly!
 
