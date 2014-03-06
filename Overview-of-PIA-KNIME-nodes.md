@@ -13,7 +13,7 @@ Applies a pipeline to a PIA XML file and exports the data, please see [[running 
 ## PSM nodes
 
 ### PSMAddFilter
-This node adds a filter on the PSM level. can be called more than once to add more filters. These filters are used for export only and not during the protein or peptide inference.
+This node adds a filter on the PSM level. Can be called more than once to add more filters. These filters are used for export only and not during the protein or peptide inference.
 
 Run before: `PIAExport`
 
@@ -91,7 +91,7 @@ Sets the number of top identifications per spectra used by the FDR calculation. 
 ## Peptide nodes
 
 ### PeptideAddFilter
-This node adds a filter on the peptide level. can be called more than once to add more filters. These filters are used for export only and not during the protein inference.
+This node adds a filter on the peptide level. Can be called more than once to add more filters. These filters are used for export only and not during the protein inference.
 
 Run before: `PIAExport`
 
@@ -112,3 +112,50 @@ Sets whether modifications should be considered to distinguish peptides. Per def
 | parameter              | explanation
 |------------------------|----------------
 | consider modifications | whether modifications should be considered for peptide inference
+
+
+## Protein nodes
+
+### ProteinAddFilter
+This node adds a filter on the protein level. can be called more than once to add more filters. These filters are used for export only.
+
+Run before: `PIAExport`
+
+Run after: -
+
+| parameter     | explanation
+|---------------|----------------
+| filtername    | the short name of a [[protein level filters]], e.g. "protein_accessions_filter", see also [[score filters]]
+| comparison    | the short value of any of the [[filter comparators]], must be applicable to the filter
+| value         | the comparison argument
+| negate        | whether the filter should be negated (i.e. return true, if comparison returns false)
+
+
+### ProteinAddInferenceFilter
+Adds a filter to the protein inference filters. These filters are used during the protein inference, e.g. to filter for PSMs with FDR Scores above a certain threshold or filter out decoy hits.
+
+Run before: `ProteinInfereProteins`
+
+Run after: -
+
+| parameter     | explanation
+|---------------|----------------
+| filtername    | the short name of a [[PSM|PSM level filters]], [[peptide|peptide level filters]] or [[protein|protein level filters]] level filter, e.g. "psm_score_filter_psm_combined_fdr_score", see also [[score filters]]
+| comparison    | the short value of any of the [[filter comparators]], must be applicable to the filter
+| value         | the comparison argument
+| negate        | whether the filter should be negated (i.e. return true, if comparison returns false)
+
+
+### ProteinInfereProteins
+This node starts the protein inference.
+
+Run before: `PIAExport`
+
+Run after: `ProteinAddInferenceFilter` and all peptide and PSM nodes
+
+| parameter     | explanation
+|---------------|----------------
+| inference     | choose one of the [[inference algorithms]]
+| scoring       | choose one of the [[scoring methods]]
+| used score    | the base score used for protein score calculation, see [[score names]]
+| used spectra  | whether only the best PSM per peptide or all should be used for protein score calculation
