@@ -17,6 +17,6 @@ To compile search results into a PIA-XML file, simply use the `PIACompiler` node
 
 You can also connect the output of searches performed by OpenMS. For this use the output of `PeptideIndexer` nodes as the input to the `PIACompiler` node. The following picture shows such a workflow, performing an X!Tandem and a Mascot search and combining the results into one PIA-XML file.
 
-![PIACompiler with files from prior searches](KNIME_compiler_openms.png)
+![PIACompiler with files from OpenMS workflow](KNIME_compiler_openms.png)
 
 As a side-node, you could also merge already performed searches with searches from an OpenMS workflow.
