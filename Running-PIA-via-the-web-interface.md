@@ -1,4 +1,6 @@
-To run PIAs web interface, you need to have a running Java webserver (e.g. Tomcat 7, not tested but should also run on Glassfish). Simply deploy the pia.war on your webserver and edit the [[pia.properties]] file in PIA/config/. To set up a server, please refer to the instructions given by the respective webserver.
+To run PIAs web interface, you need to have a running Java webserver (e.g. Tomcat 7, not tested but should also run on Glassfish). Simply deploy the pia.war on your webserver and edit the [[pia.properties]] file in PIA/config/.
+
+To set up a webserver, please refer to the instructions given by the respective webserver and operating system.
 
 ## Compiling search results into a PIA-XML file (aka "creating a project")
 To start a new analysis, you need to compile the search results of one or more search engine runs. To do so, click on the "New Project" button which appears always on the top anywhere in the web interface.
