@@ -29,19 +29,60 @@ Run after: -
 
 
 ### PSMAddPreferredFDRScore
+Adds the score to the list of scores, which are used for FDR calculation. PIA uses the first applicable score in this list when calculating the FDR for a given file. If this list is empty, the default scores are chosen.
+
+Run before: `PSMCalculateAllFDR`
+
+Run after: -
+
+| parameter     | explanation
+|---------------|----------------
+| score name    | name of the score, see [[score names]]
 
 
 ### PSMCalculateAllFDR
+Calculates the FDR and FDR scores for all input files, using the preferred scores.
+
+Run before: `PSMCalculateCombinedFDRScore`
+
+Run after: `PSMAddPreferredFDRScore`, `PSMSetAllTopidentificationsForFDR`, `PSMSetAllDecoyPattern`
 
 
 ### PSMCalculateCombinedFDRScore
+Calculates the Combined FDR Score for the PSM sets.
+
+Run before: `PIAExport`
+
+Run after: `PSMCalculateAllFDR`
 
 
 ### PSMCreatePSMSets
+This node sets whether PSM sets should be created. PSM sets should always be created, if more than one search engine was used to identify spectra and the identifications should be combined.
+
+Run before: `PSMCalculateCombinedFDRScore`
+
+Run after: -
+
+| parameter      | explanation
+|----------------|----------------
+| create sets    | whether PSM sets should be created
 
 
 ### PSMSetAllDecoyPattern
+Sets the regular expression for the identification of decoy accessions.
+
+Run before: `PSMCalculateAllFDR`
+
+Run after: -
+
+| parameter      | explanation
+|----------------|----------------
+| decoy pattern  | each accession matching this regular expression is considered to be a decoy
 
 
 ### PSMSetAllTopidentificationsForFDR
+Sets the number of top identifications per spectra used by the FDR calculation. If set to 0, all identifications returned by a search engine for a specific spectrum are used. If set to a number greater than 0, only these top identifications are used, e.g. if set to 1, only the best is used, set to 2, the two best identifications are used.
 
+| parameter                     | explanation
+|-------------------------------|----------------
+| number of top identifications | number of top identifications per spectrum used
