@@ -11,7 +11,7 @@ Additionally you need a compiled version of PIA with its dependencies (also down
 
 
 ## Compiling search results into a PIA-XML file
-To compile search results into a PIA-XML file, simply use the `PIACompiler` node (found in PIA/general). If your searches are already done, the node needs a GenericKnimeNodes/IO `InputFile(s)` for input. 
+To compile search results into a PIA-XML file, simply use the `PIACompiler` node (found in PIA/general). If your searches are already done, the node needs a GenericKnimeNodes/IO `InputFile(s)` for input and either a `OutputFile` or `OutputFolder` (or drect pipelining into another node).
 
 ![PIACompiler](KNIME_compiler.png)
 
