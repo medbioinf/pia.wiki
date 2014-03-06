@@ -7,6 +7,8 @@ identification search engines, combine them and conduct statistical analyses.
 The main focus of PIA lays on the integrated inference algorithms, i.e.
 concluding the proteins from a set of identified spectra.
 
+![PIA - Logo](pia_logo.png)
+
 ## PIA in a nutshell
 Most search engines for protein identification in MS/MS experiments return
 protein lists, although the actual search yields a set of peptide spectrum
@@ -41,5 +43,4 @@ A PIA analysis can be run in three different ways. Though all of them will give 
 
 ### Dependencies
 * List of [[dependencies|Dependencies]] to run PIA
-
 
