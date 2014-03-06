@@ -9,7 +9,7 @@ Additionally the PSMs of each input file can be filtered for the "Top Identifica
 
 # Peptides
 
-For score filtering on peptide level, the same rules as for PSMs apply, except the prefix is `peptide_score_filter_`. Usually this filter is not used in protein inference.
+For score filtering on peptide level, the same rules as for PSMs apply, except the prefix is `peptide_score_filter_`. Usually this filter is not applied for protein inference.
 
 
 # Proteins
