@@ -21,7 +21,7 @@ These are the parameters for exporting the results of an analysis. The export ca
 Exports the analysis on the PSM level. Only used in combination with infile and paramFile, which should be executed before exporting.
 The file will be written to _outfile_ in the format specified by _format_, valid formats are CSV, mzTab and mzIdentML.
 The _fileID_ specifies, whether the overview (0, default) or the PSMs of only one input file should be exported.
-If a CSV export is called with _spectralCount_ set to "yes", the export will be in a spectral count friendly format, i.e. each accession of a PSM will be exported into a separate row.
+If a CSV export is called with _spectralCount_ set to "yes", the export will be in a spectral count friendly format, i.e. each accession of a PSM will be exported into a separate column.
 
 ### -peptideExport _outfile_ _format_ [_fileID_ _exportPSMs_ _exportPSMSets_ _oneAccessionPerLine_]
 Exports the analysis on the peptide level. Only used in combination with infile and paramFile, which should be executed before exporting.
