@@ -57,6 +57,8 @@ The exports of this view can also easily be used to perform a spectral counting 
 
 ## Protein Viewer
 
+In the "Protein Viewer" you can select an [[inference algorithm|Inference Algorithms]] and apply filters for the protein inference. Anly PSMs, PSM sets and peptides which satisfy these filters will be allowed for the inference. To apply the protein inference click on 'apply inference', make sure the scoring method is set correctly.
+
 ![Inference Algorithm and filters](inference_method.png)
 
 You also need to select an appropriate [[scoring method|Scoring Methods]] for the used base score before applying the protein inference. Make sure not to use additive scoring with e-values, also multiplicative scoring with scores like the "Mascot Ion Score" would give weird results...
