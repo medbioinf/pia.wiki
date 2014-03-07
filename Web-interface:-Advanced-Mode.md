@@ -54,4 +54,15 @@ In the Peptide Viewer, the PSMs are combined to peptides. With default settings,
 
 The exports of this view can also easily be used to perform a spectral counting of each peptide, probably filtered for an (Combined) FDR Score threshold, as they report the number of used spectra for each peptide.
 
+
 ## Protein Viewer
+
+![Inference Algorithm and filters](inference_method.png)
+
+You also need to select an appropriate [[scoring method|Scoring Methods]] for the used base score before applying the protein inference. Make sure not to use additive scoring with e-values, also multiplicative scoring with scores like the "Mascot Ion Score" would give weird results...
+
+![Scoring method](scoring_method.png)
+
+The currently applied set of inference algorithm, inference filters and scoring method is displayed in the "Current settings" field.
+
+The list of proteins displays the seqeunce coverage of the protein (next to the accession, cov. X%), if sequence information of the protein is available. Clicking on this will give you a more comprehensive overview.
