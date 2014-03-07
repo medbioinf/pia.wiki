@@ -29,7 +29,7 @@ To show the sub-proteins of a protein, i.e. proteins which are not reported, bec
 If the header of a column is bold and has an arrow symbol next to it, it can be used for sorting of the results. To sort using data of a column, click on the header. To reverse the sorting, click the header again, and to remove this sorting, click once more. The "Sorting order" field gives you an overview of the currently active settings.
 
 ### Filters
-Each list can be filtered by a different set of filters. To add a filter, choose a filter in the "Filter" field at the "New Filter", choose a [[comparison operator|Filter Comparators]], enter an argument and press `Add Filter`. You can combine as many filters as you like, all of them are combined using logical AND.
+Each list can be filtered by a different set of filters. To add a filter, choose a filter in the "Filter" field at the "New Filter", choose a [[comparison operator|Filter Comparators]], enter an argument and press `Add Filter`. You can combine as many filters as you like, all of them are combined using logical AND. Checking the "not" will invert the effect of the filter.
 
 
 ## PSM Viewer
