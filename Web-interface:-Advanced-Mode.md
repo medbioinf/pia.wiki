@@ -34,9 +34,14 @@ Each list can be filtered by a different set of filters. To add a filter, choose
 ### Exporting data
 Each level of data allows to export the data into different formats (not each format is allowed for each level), which can be found in the `Advanced` menu of each view. The exporters also allow different further settings, which are mostly self explaining. Filter export means, that the export will be filtered, using the currently set filters of the view.
 
+### Ranking data
+You can rank the reported items in each list using a selected score. The ranking can also be found in the `Advanced` menu. After ranking, you can also filter the data using a rank threshold.
+
 
 ## PSM Viewer
 
+
 ## Peptide Viewer
+
 
 ## Protein Viewer
