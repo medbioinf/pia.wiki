@@ -2,6 +2,8 @@ To run PIAs web interface, you need to have a running Java webserver (e.g. Tomca
 
 To set up a webserver, please refer to the instructions given by the respective webserver and operating system.
 
+We also provide a test installation of the web server at http://134.147.84.213:8080/pia/.
+
 ## Compiling search results into a PIA-XML file (aka "creating a project")
 To start a new analysis, you need to compile the search results of one or more search engine runs. To do so, click on the "New Project" button which appears always on the top anywhere in the web interface.
 
