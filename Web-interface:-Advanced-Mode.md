@@ -40,8 +40,18 @@ You can rank the reported items in each list using a selected score. The ranking
 
 ## PSM Viewer
 
+The "PSM Viewer" allows inspection of all PSMs for each file. If the creation of PSM sets is activated (as it is by default), the overview shows PSM combined into PSM sets. A PSM set combines all PSMs of the same spectrum but found in different searches, thus it should be used when combining results of multiple search engines. The combination is performed on a set of features of each PSM. Which actually are used can be seen in the general settings.
+
+For each input file it is possible to estimate an FDR (False Discovery Rate) on different settings. The FDR field can be found in the `Advanced` menu. For an explanation of most settings, please refer to the [[wizard mode|Web-interface: Wizard#wiki-step-15-calculate-psm-fdr]. The setting of the FDR threshold is only used to give you some statistics like the number of FDR good PSMs (# FDR good PSMs), but not to filter anything yet. Additionally a plot of the PPM mass shift is drawn, using only target spectra below the given threshold.
+
+![FDR calculation field](fdr_calculation.png)
+
+The overview does not give an FDR calulation field, but allows to calculate the Combined FDR Score, a score for combining search results from different search engines.
+
 
 ## Peptide Viewer
+In the Peptide Viewer, the PSMs are combined to peptides. With default settings, modifications do not distuingish peptides, but this setting can be changed in the general settings.
 
+The exports of this view can also easily be used to perform a spectral counting of each peptide, probably filtered for an (Combined) FDR Score threshold, as they report the number of used spectra for each peptide.
 
 ## Protein Viewer
