@@ -31,6 +31,9 @@ If the header of a column is bold and has an arrow symbol next to it, it can be 
 ### Filters
 Each list can be filtered by a different set of filters. To add a filter, choose a filter in the "Filter" field at the "New Filter", choose a [[comparison operator|Filter Comparators]], enter an argument and press `Add Filter`. You can combine as many filters as you like, all of them are combined using logical AND. Checking the "not" will invert the effect of the filter.
 
+### Exporting data
+Each level of data allows to export the data into different formats (not each format is allowed for each level). The exporters also allow different further settings, which are mostly self explaining. Filter export means, that the export will be filtered, using the currently set filters of the view.
+
 
 ## PSM Viewer
 
