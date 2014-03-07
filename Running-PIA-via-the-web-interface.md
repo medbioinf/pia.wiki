@@ -15,9 +15,9 @@ If all your files are uploaded and you double checked all names and types, click
 
 ## Analysing a compilation
 
-Under "Projects" you will be presented with a list of all compiled PIA projects on the server. Here you also have the choice to analyse your data using the [[wizard mode|Web interface - Wizard]], which will guide you through the analysis and is intended for new PIA users and basic operations, or using the [[advanced mode|Web interface - Advanced Mode]], which directly gives you all the possibilities of a PIA analysis. To start the wizard mode, simply click on "Open Project" next to the name of your project. Or click on the "Advanced mode" to bring you to the more complex mode.
+Under "Projects" you will be presented with a list of all compiled PIA projects on the server. Here you also have the choice to analyse your data using the [[wizard mode|Web interface: Wizard]], which will guide you through the analysis and is intended for new PIA users and basic operations, or using the [[advanced mode|Web interface: Advanced Mode]], which directly gives you all the possibilities of a PIA analysis. To start the wizard mode, simply click on "Open Project" next to the name of your project. Or click on the "Advanced mode" to bring you to the more complex mode.
 
 Again: new users should start with the wizard mode to get a grip of PIA. It also gives you the possibility to switch to the advanced mode at any time.
 
-* [[Wizard Mode|Web interface - Wizard]]
-* [[Advanced Mode|Web interface - Advanced Mode]]
+* [[Wizard Mode|Web interface: Wizard]]
+* [[Advanced Mode|Web interface: Advanced Mode]]
