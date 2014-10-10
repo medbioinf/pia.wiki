@@ -6,7 +6,7 @@ Compiles one or more search results into a PIA XML file, please see [[running PI
 ### PIAGeneratePipelineXML
 Initializes a [[parameters XML file]], please see [[running PIA via KNIME|Running PIA via KNIME#wiki-creating-a-pipeline]]
 
-### PIAExport
+### PIAExecute
 Applies a pipeline to a PIA XML file and exports the data, please see [[running PIA via KNIME|Running PIA via KNIME#wiki-executing-the-pipeline-and-exporting-data]]
 
 
@@ -15,7 +15,7 @@ Applies a pipeline to a PIA XML file and exports the data, please see [[running 
 ### PSMAddFilter
 This node adds a filter on the PSM level. Can be called more than once to add more filters. These filters are used for export only and not during the protein or peptide inference.
 
-Run before: `PIAExport`
+Run before: `PIAExecute`
 
 Run after: -
 
@@ -51,7 +51,7 @@ Run after: `PSMAddPreferredFDRScore`, `PSMSetAllTopidentificationsForFDR`, `PSMS
 ### PSMCalculateCombinedFDRScore
 Calculates the Combined FDR Score for the PSM sets.
 
-Run before: `PIAExport`
+Run before: `PIAExecute`
 
 Run after: `PSMCalculateAllFDR`
 
@@ -77,7 +77,7 @@ Run after: -
 
 | parameter      | explanation
 |----------------|----------------
-| decoy pattern  | each accession matching this regular expression is considered to be a decoy
+| decoy pattern  | each accession matching this regular expression is considered to be a decoy, if set to "searchengine" the internal decoys are used (this is NOT recommended)
 
 
 ### PSMSetAllTopidentificationsForFDR
@@ -93,7 +93,7 @@ Sets the number of top identifications per spectra used by the FDR calculation. 
 ### PeptideAddFilter
 This node adds a filter on the peptide level. Can be called more than once to add more filters. These filters are used for export only and not during the protein inference.
 
-Run before: `PIAExport`
+Run before: `PIAExecute`
 
 Run after: -
 
@@ -119,9 +119,9 @@ Sets whether modifications should be considered to distinguish peptides. Per def
 ### ProteinAddFilter
 This node adds a filter on the protein level. can be called more than once to add more filters. These filters are used for export only.
 
-Run before: `PIAExport`
+Run before: `PIAExecute`
 
-Run after: -
+Run after: `ProteinInfereProteins`
 
 | parameter     | explanation
 |---------------|----------------
@@ -131,12 +131,25 @@ Run after: -
 | negate        | whether the filter should be negated (i.e. return true, if comparison returns false)
 
 
+### ProteinCalculateFDR
+Calculates the FDR with the given parameters. The first parameter is the decoy strategy, either accessionpattern or inherit (cautious with this). The second is the decoy regular expression.
+
+Run before: `PIAExecute`
+
+Run after: `ProteinInfereProteins`
+
+| parameter      | explanation
+|----------------|----------------
+| decoy strategy | name of the decoy strategy, either "accessionpattern" or "inherit" (not recommended)
+| decoy pattern  | the regular expression to identify the decoys
+
+
 ### ProteinAddInferenceFilter
 Adds a filter to the protein inference filters. These filters are used during the protein inference, e.g. to filter for PSMs with FDR Scores above a certain threshold or filter out decoy hits.
 
 Run before: `ProteinInfereProteins`
 
-Run after: -
+Run after: all peptide and PSM nodes
 
 | parameter     | explanation
 |---------------|----------------
@@ -149,7 +162,7 @@ Run after: -
 ### ProteinInfereProteins
 This node starts the protein inference.
 
-Run before: `PIAExport`
+Run before: `PIAExecute`
 
 Run after: `ProteinAddInferenceFilter` and all peptide and PSM nodes
 
