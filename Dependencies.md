@@ -2,15 +2,15 @@ PIA requires the following dependencies to be in the Java classpath (tested Vers
 * [Apache commons-cli](http://commons.apache.org/proper/commons-cli/) (1.2)
 * [Google guava-libraries](https://code.google.com/p/guava-libraries/) (13.0.1)
 * [jmzidentml](https://code.google.com/p/jmzidentml/) (1.1.3)
-* [Apache log4j](https://logging.apache.org/log4j/1.2/index.html) (1.2.16)
+* [jmzTab](https://code.google.com/p/mztab/) (jmztab-modular-model 3.0.0)
+* [Apache log4j](https://logging.apache.org/log4j/1.2/index.html) (1.2.17)
 * [mascotdatfile](https://code.google.com/p/mascotdatfile/) (3.4.9)
-* [mzTab](https://code.google.com/p/mztab/) (2.1.4-SNAPSHOT)
 * [OboEdit](http://sourceforge.net/projects/geneontology/files/OBO-Edit%202%20%5BLatest%20versions%5D/OBO-Edit%202.1.0/) (2.1.0)
-* [Thermo MSF Parser](https://code.google.com/p/thermo-msf-parser/) (1.0.6)
 * [X!Tandem Parser](https://code.google.com/p/xtandem-parser/) (1.5.3)
+* PDLibrary (Only needed for parsing MSF files. There is no download source, please download a current release of PIA, which contains the library.)
 
 For the PIA web interface, the following additional dependencies are needed:
-* JSF (Tested with Mojarra 2.1.10, which is recommended for RichFaces)
+* JSF (Tested with Mojarra 2.1.19, which is recommended for RichFaces)
 * JSTL (1.2)
 * RichFaces (4.3.2)
 
