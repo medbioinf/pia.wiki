@@ -1,7 +1,7 @@
 Running PIA via KNIME is not as comfortable as running the web interface, but has some advantages when you need to apply the same steps to a number of PIA compilations or want to run a once set up workflow again and again. The downside of this is, that you need to run KNIME and PIA on a desktop computer or workstation instead of a (more powerful) server.
 
-PIA is tested to run with KNIME 2.7.2.
-If you know, that it runs on a later version, please inform us.
+PIA is tested to run with at least KNIME 2.11.0.
+If you know, that it does not runs on a later version, please inform us.
 
 ## Setup
 To run PIA in KNIME, download the KNIME nodes (gkn_de.mpc.pia_VERSION.jar) from the [releases page](https://github.com/mpc-bioinformatics/pia/releases) or create them yourself. For the latter you need the [GenericKnimeNodes](https://github.com/genericworkflownodes/GenericKnimeNodes). Copy the jar file containing the KNIME nodes into the KNIME dropin folder and restart KNIME. You also need the jar file for the GenericKnimeNodes in the dropins folder. These you either need to build yourself (please see the [github pages of GKN](https://github.com/genericworkflownodes/GenericKnimeNodes) for how to compile them), or you install them alongside the OpenMS nodes, which are available on the "Install new software..." in KNIME's "Help" section.
