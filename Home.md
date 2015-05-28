@@ -40,5 +40,7 @@ A PIA analysis can be run in three different ways. Though all of them will give 
 * [[via the Command Line Interface|Running PIA via the command line]]
 
 ### Dependencies
-* List of [[dependencies|Dependencies]] to run PIA
+* the dependencies are included into the binary download
+* list of [[dependencies|Dependencies]] to run PIA
+
 
