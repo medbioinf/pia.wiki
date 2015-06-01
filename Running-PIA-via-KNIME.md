@@ -1,16 +1,14 @@
 Running PIA via KNIME is not as comfortable as running the web interface, but has some advantages when you need to apply the same steps to a number of PIA compilations or want to run a once set up workflow again and again. The downside of this is, that you need to run KNIME and PIA on a desktop computer or workstation instead of a (more powerful) server.
 
 PIA is tested to run with at least KNIME 2.11.0.
-If you know, that it does not runs on a later version, please inform us.
+If you know, that it does not run on any later version, please inform us.
 
 ## Setup
-To run PIA in KNIME, download the KNIME nodes (gkn_de.mpc.pia_VERSION.jar) from the [releases page](https://github.com/mpc-bioinformatics/pia/releases) or create them yourself. For the latter you need the [GenericKnimeNodes](https://github.com/genericworkflownodes/GenericKnimeNodes). Copy the jar file containing the KNIME nodes into the KNIME dropin folder and restart KNIME. You also need the jar file for the GenericKnimeNodes in the dropins folder. These you either need to build yourself (please see the [github pages of GKN](https://github.com/genericworkflownodes/GenericKnimeNodes) for how to compile them), or you install them alongside the OpenMS nodes, which are available on the "Install new software..." in KNIME's "Help" section.
+To run PIA in KNIME, the easiest way is to use the repository. Currently, the PIA nodes are in KNIME's trunk repository (https://github.com/mpc-bioinformatics/pia/releases/latest).
+
+To install PIA go to the "Install New Software" in the Help menu. Click on the "available software sites" (directly below the "Add..." button) and then the "Add..." button in the "Available Software Sites" window. Give the repository a name like "KNIME trunk" and use the URL https://github.com/mpc-bioinformatics/pia/releases/latest. When everything is entered, click on ok and double check, that the just created repository is enabled (checked). Click Ok in the "Available Software Sites" window and select the trunk repository (or alternatively select "All available sites") in the select box. the PIA nodes can be found in the "Bioinformatics & NGS" group or simply by searching for it. Select it, click next, accept the license and restart KNIME after the installation is finished.
 
 If all went well, you will see the [[PIA octopus|Why is PIA an octopus?]] on the splash screen of KNIME and you will find the PIA nodes under "Community Nodes".
-
-Before the first run, you need to connect the PIA nodes to executables. These is the Java runtime for **all** nodes (i.e. `/usr/bin/java` or `C:\Program Files (x86)\Java\jre7\bin\java.exe`, under windows you can also use the Java runtime shipped with KNIME found in `PATH_TO_KNIME\jre\bin\java.exe`).
-
-Additionally you need a compiled version of PIA with its dependencies (also downloadable on the [releases page](https://github.com/mpc-bioinformatics/pia/releases), the tar.gz file which is NOT the source code). In **every PIA node** you use, you have to set the `classpath` in the advanced parameters to the location of the "pia.jar" file. Apologies for these inconveniences, but we are working on an easier solution. Another important param, which should be checked for each node, is the maximal allowed memory. This is set in the `vmsettings` param by e.g. "-Xmx8G" allowing 8G of RAM.
 
 
 ## Compiling search results into a PIA-XML file
@@ -55,5 +53,4 @@ In the following the parameters of the Export are explained in more detail:
 | exportPSMs          | also export single PSM information (some formats do this always)
 | exportPSMSets       | also export PSM set information (some formats do this always)
 | exportPeptides      | also export peptide information (some formats do this always)
-
 
