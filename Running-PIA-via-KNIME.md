@@ -4,9 +4,9 @@ PIA is tested to run with at least KNIME 2.11.0.
 If you know, that it does not run on any later version, please inform us.
 
 ## Setup
-To run PIA in KNIME, the easiest way is to use the repository. Currently, the PIA nodes are in KNIME's trunk repository (https://github.com/mpc-bioinformatics/pia/releases/latest).
+To run PIA in KNIME, the easiest way is to use the repository. Currently, the PIA nodes are in KNIME's trunk repository (http://update.knime.org/community-contributions/trunk).
 
-To install PIA go to the "Install New Software" in the Help menu. Click on the "available software sites" (directly below the "Add..." button) and then the "Add..." button in the "Available Software Sites" window. Give the repository a name like "KNIME trunk" and use the URL https://github.com/mpc-bioinformatics/pia/releases/latest. When everything is entered, click on ok and double check, that the just created repository is enabled (checked). Click Ok in the "Available Software Sites" window and select the trunk repository (or alternatively select "All available sites") in the select box. the PIA nodes can be found in the "Bioinformatics & NGS" group or simply by searching for it. Select it, click next, accept the license and restart KNIME after the installation is finished.
+To install PIA go to the "Install New Software" in the Help menu. Click on the "available software sites" (directly below the "Add..." button) and then the "Add..." button in the "Available Software Sites" window. Give the repository a name like "KNIME trunk" and use the URL http://update.knime.org/community-contributions/trunk. When everything is entered, click on ok and double check, that the just created repository is enabled (checked). Click Ok in the "Available Software Sites" window and select the trunk repository (or alternatively select "All available sites") in the select box. the PIA nodes can be found in the "Bioinformatics & NGS" group or simply by searching for it. Select it, click next, accept the license and restart KNIME after the installation is finished.
 
 If all went well, you will see the [[PIA octopus|Why is PIA an octopus?]] on the splash screen of KNIME and you will find the PIA nodes under "Community Nodes".
 
@@ -53,4 +53,3 @@ In the following the parameters of the Export are explained in more detail:
 | exportPSMs          | also export single PSM information (some formats do this always)
 | exportPSMSets       | also export PSM set information (some formats do this always)
 | exportPeptides      | also export peptide information (some formats do this always)
-
