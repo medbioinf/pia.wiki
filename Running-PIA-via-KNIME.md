@@ -1,7 +1,6 @@
 Running PIA via KNIME is not as comfortable as running the web interface, but has some advantages when you need to apply the same steps to a number of PIA compilations or want to run a once set up workflow again and again. The downside of this is, that you need to run KNIME and PIA on a desktop computer or workstation instead of a (more powerful) server.
 
-PIA is tested to run with at least KNIME 2.11.0.
-If you know, that it does not run on any later version, please inform us.
+PIA is tested to run with at least KNIME 3.1.0.
 
 ## Setup
 To run PIA in KNIME, the easiest way is to use the repository. Currently, the PIA nodes are in KNIME's trunk repository (http://update.knime.org/community-contributions/trunk).
