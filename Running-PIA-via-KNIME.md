@@ -1,4 +1,4 @@
-Running PIA via KNIME is not as comfortable as running the web interface, but has some advantages when you need to apply the same steps to a number of PIA compilations or want to run a once set up workflow again and again. The downside of this is, that you need to run KNIME and PIA on a desktop computer or workstation instead of a (more powerful) server.
+Running PIA via KNIME is the recommended way for using PIA. It may be not as comfortable as running the web interface, but has some advantages when you need to apply the same steps to a number of PIA compilations or want to run a once set up workflow again and again. The downside of this is, that you need to run KNIME and PIA on a desktop computer or workstation instead of a (more powerful) server.
 
 PIA is tested to run with at least KNIME 3.1.0.
 
@@ -9,6 +9,9 @@ To install PIA go to the "Install New Software" in the Help menu. Click on the "
 
 If all went well, you will see the [[PIA octopus|Why is PIA an octopus?]] on the splash screen of KNIME and you will find the PIA nodes under "Community Nodes".
 
+## PIA Nodes
+
+PIA requires only two nodes to run: **PIA Compiler** and **PIA Analysis** (with the whitespaces). All other nodes are now deprecated and should not be used anymore.
 
 ## Compiling search results into a PIA-XML file
 To compile search results into a PIA-XML file, simply use the `PIACompiler` node (found in PIA/general). If your searches are already done, the node needs a GenericKnimeNodes/IO `InputFile(s)` for input and either a `OutputFile` or `OutputFolder` as shown in the picture below, or direct pipelining into another node.
