@@ -34,7 +34,7 @@ KNIME or using the JavaServer Faces web-interface.
 
 ## For Users
 ### How to run PIA
-A PIA analysis can be run in three different ways. Though all of them will give you the same results, they differ in the ease of use. It is recommended to first have a look at the web interface and accustom yourself with PIA. Then use the KNIME nodes if you want to integrate PIA into a workflow or need to call the same procedures repeatedly. The command line interface is only intended for scripting.
+A PIA analysis can be run in three different ways. Though all of them will give you the same results, they differ in the ease of use. It is recommended to first have a look at the web interface (use the [demo](http://134.147.84.213:8080/pia/) server) and accustom yourself with PIA, though if you know your way around proteomics data, you can directly use the KNIME nodes. The command line interface is only intended for scripting.
 * [[via the web interface|Running PIA via the web interface]]
 * [[via KNIME|Running PIA via KNIME]]
 * [[via the Command Line Interface|Running PIA via the command line]]
@@ -42,5 +42,4 @@ A PIA analysis can be run in three different ways. Though all of them will give 
 ### Dependencies
 * the dependencies are included into the binary download
 * list of [[dependencies|Dependencies]] to run PIA
-
 
