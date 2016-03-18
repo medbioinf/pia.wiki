@@ -1,6 +1,6 @@
 Running PIA via KNIME is the recommended way for using PIA. It may be not as comfortable as running the web interface, but has some advantages when you need to apply the same steps to a number of PIA compilations or want to run a once set up workflow again and again. The downside of this is, that you need to run KNIME and PIA on a desktop computer or workstation instead of a (more powerful) server.
 
-PIA is tested to run with at least KNIME 3.1.0.
+PIA is tested to run with at least KNIME 3.1.1.
 
 ## Setup
 To run PIA in KNIME, the easiest way is to use the repository. Currently, the PIA nodes are in KNIME's trunk repository (http://update.knime.org/community-contributions/trunk).
@@ -15,7 +15,7 @@ PIA is in some parts demanding if it comes to main memory. You should at least a
 PIA requires only two nodes to run: `PIA Compiler` and `PIA Analysis` (with the whitespaces). All other nodes are now deprecated and should not be used anymore.
 
 ## Compiling search results into a PIA-XML file
-To compile search results into a PIA-XML file, simply use the `PIA Compiler` node (found in PIA). If your searches are already stored on your hard drive, use the `List Files` node to select and pass them to the compiler. The compiler has only two settings: the column which stores the file location in the input table and an optional compilation name, which you can set as you like.
+To compile search results into a PIA-XML file, simply use the `PIA Compiler` node (found in PIA). If your searches are already stored on your hard drive, use the `List Files` node to select and pass them to the compiler. The compiler has only two settings: the column which stores the file location in the input table and an optional compilation name, which you can set as you like. For an overview of currently supported search engine files, see [[here|Supported search engine results]].
 
 ![Smallest possible workflow](KNIME_small_workflow.png)
 
@@ -51,3 +51,20 @@ As output, the node generates three tables, one each for the PSM, peptide and pr
 * **Used identifications** sets to either use only the top identification of a spectrum or all PSMs per spectrum for analysis
 * **preferred PSM scores** This sets, what scores should be used to calculate the FDR for the search results. If no approproate score was selected for a search result, the default search engine's score will be used.
 * **Filters for PSM level** Here the filters can be set, which should be applied before reporting the PSM table. All applied filters will be combined by logical ANDs (meaning: all must be satisfied to pass a PSM). Be aware, that it is possible to select filters, which may not be applicable in the actual analysis!
+
+### peptides
+* **FileID for peptide output** set the ID of the file, for which the peptide table should be generated, defaults to 0 (overview)
+* **Filters for peptide level** Here the filters can be set, which should be applied before reporting the peptide table. The same precaution apply as for the PSMs.
+
+### proteins
+* **Inference Method** chose the inference method, for an overview of the differnt methods please see [[here|Inference algorithms]]
+* **Inference filters** Create here the filters which should apply on the PSM, peptide and protein level to let a respective entity pass through the inference. Suggested filters are for example filters on the PSM "FDR Score" or any other PSM score, number of necessary peptides per protein etc.
+* **Scoring method** select the used scoring method, for an overview click [[here|Scoring methods]]
+* **basescore for protein scoring** Select the basic PSM score used for the protein scoring. Make sure thsi score exists in the analysis (e.g. calculate the "PSM Score" before selecting it and don't use the "Mascot Ion Score" on X!Tandem search results)
+* **PSMs used for scoring** use either "only the best" or "all" PSMs per peptide for the scoring
+* **Filters for protein level** The filters which should be applied after the inference to filter the finally created table
+
+## The PIA Analysis viewer
+After running the analysis, the tables for the PSM, peptide and protein level are generated and can be used by any KNIME node. Furthermore the `PIA Analysis` provides a viewer, to analyse the results in depth. This viewer allows browsing the protein list, see the peptides and PSMs gaving the evidence and a visualization of the relations between proteins, peptides and PSMs.
+
+![The PIA Analysis Viewer](KNIME_analysis_view.png)
