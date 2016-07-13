@@ -57,12 +57,12 @@ As output, the node generates three tables, one each for the PSM, peptide and pr
 * **Filters for peptide level** Here the filters can be set, which should be applied before reporting the peptide table. The same precaution apply as for the PSMs.
 
 ### proteins
-* **Inference Method** chose the inference method, for an overview of the differnt methods please see [[here|Inference algorithms]]
-* **Inference filters** Create here the filters which should apply on the PSM, peptide and protein level to let a respective entity pass through the inference. Suggested filters are for example filters on the PSM "FDR Score" or any other PSM score, number of necessary peptides per protein etc.
-* **Scoring method** select the used scoring method, for an overview click [[here|Scoring methods]]
-* **basescore for protein scoring** Select the basic PSM score used for the protein scoring. Make sure thsi score exists in the analysis (e.g. calculate the "PSM Score" before selecting it and don't use the "Mascot Ion Score" on X!Tandem search results)
-* **PSMs used for scoring** use either "only the best" or "all" PSMs per peptide for the scoring
-* **Filters for protein level** The filters which should be applied after the inference to filter the finally created table
+* **Inference Method** chose the inference method, for an overview of the differnt methods please see [[here|Inference algorithms]], recommended is the usage of the "Spectrum Extractor"
+* **Inference filters** Create here the filters which should apply on the PSM, peptide and protein level to let a respective entity pass through the inference. Suggested filters are for example filters on the PSM "FDR Score", respectively the "Combined FDR Score" or any other PSM scores, number of necessary peptides per protein etc.
+* **Scoring method** select the used scoring method, for an overview click [[here|Scoring methods]]. For most p-value and e-value like scores, multiplicative is recommended, for scores like "Mascot Ion Score" use additive scoring.
+* **basescore for protein scoring** Select the basic PSM score used for the protein scoring. Make sure this score exists in the analysis (e.g. calculate the "PSM Score" or "Combined PSM Score" before selecting it and don't use the "Mascot Ion Score" on X!Tandem search results). Recommended is the "PSM Score" for single runs, for multiple the "Combined FDR Score" or, if all searches are performed by the same search engine, you can also use the search engines main score.
+* **PSMs used for scoring** use either "only the best" (recommended) or "all" PSMs per peptide for the scoring
+* **Filters for protein level** The filters which should be applied after the inference to filter the finally created table. Obviously, this can also be performed later with default KNIME nodes.
 
 ## The PIA Analysis viewer
 After running the analysis, the tables for the PSM, peptide and protein level are generated and can be used by any KNIME node. Furthermore the `PIA Analysis` provides a viewer, to analyse the results in depth. This viewer allows browsing the protein list, see the peptides and PSMs gaving the evidence and a visualization of the relations between proteins, peptides and PSMs.
