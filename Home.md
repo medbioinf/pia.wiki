@@ -31,6 +31,11 @@ PIA can be called via [KNIME](https://www.knime.org/) nodes, the command line or
 
 
 ## For Users
+### Tutorial
+We created a a tutorial for a basic PIA analysis, mainly inside KNIME.
+
+The PDF can be downloaded [here](https://github.com/mpc-bioinformatics/pia/wiki/pia_tutorial.pdf), the required data as zip file [here](https://github.com/mpc-bioinformatics/pia/wiki/pia_tutorial_data.zip).
+
 ### How to run PIA
 A PIA analysis can be run in three different ways. Though all of them will give you the same results, they differ in the ease of use. It is recommended to first have a look at the web interface (use the [demo](http://134.147.84.213:8080/pia/) server) and accustom yourself with PIA, though if you know your way around proteomics data, you can directly use the KNIME nodes. The command line interface is only intended for scripting.
 * [[via the web interface|Running PIA via the web interface]]
