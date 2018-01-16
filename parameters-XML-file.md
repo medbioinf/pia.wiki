@@ -39,7 +39,7 @@ The following example explains most of the basic parameters. It could be used fo
             <NODE description="Inferes the proteins with the given inference method. Any inference filters should be set before this call with calls of AddInferenceFilter. The scoring method is set with the second argument. The scoring settings can be given by athird argument containing setting=value[;setting=value]* (usual settings are used_score and used_spectra)." name="ProteinInfereProteins">
                 <ITEM value="inference_spectrum_extractor" type="string" name="inference"/>
                 <ITEM value="scoring_multiplicative" type="string" name="scoring"/>
-                <ITEM value="combined_fdr_score" type="string" name="used score"/>
+                <ITEM value="psm_combined_fdr_score" type="string" name="used score"/>
                 <ITEM value="best" type="string" name="used spectra"/>
             </NODE>
         </PARAMETERS>
