@@ -1,5 +1,7 @@
 PIA can automatically calculate the false discovery rate for PSM, peptide and protein level. For this, it is recommended that the spectra were identified using a merged target-decoy database or that the results of separate target and decoy identifications are merged before provided to PIA. While the internal decoy approach provided by search engines like Mascot or Proteome Discoverer is supported, an approach with a handcrafted target-decoy database is recommended.
 
+The 
+
 ## Peptide spectrum matches (PSMs)
 For the PSM level FDR calculation, first a search engine (or pre-processing) score or probability needs to be provided. Furthermore, an accession pattern for the decoys needs to be given (unless the search engine internal approach is used, which needs to be selected if appropriate).
 
@@ -7,9 +9,14 @@ Based on the selected score/probabilty and the decoy pattern, the list of PSMs i
 
 Additionally to the FDR, also the FDR q-value is calculated for each index, which is the lowest possible FDR value in the score sorted list of PSMs at or after the given index.
 
-Finally, to smoothe the FDR distribution and combine results of several search engines or MS runs, the FDR Score and combined FDR score (Jones et al 2009, Proteomics, PMID: 19253293) can be calculated. In brief, for the FDR score an average FDR Score which is interpolated between search engine scores is calculated. For the combined FDR score, the n-th root of spectrum matches from n different search engine results for the same spectrum is used as basis for a merged FDR clculation.
+Finally, to smooth the FDR distribution and combine results of several search engines or MS runs, the FDR Score and combined FDR score (Jones et al 2009, Proteomics, PMID: 19253293) can be calculated. In brief, for the FDR score an average FDR Score which is interpolated between search engine scores is calculated. For the combined FDR score, the n-th root of spectrum matches from n different search engine results for the same spectrum is used as basis for a merged FDR calculation.
+
+If an alternative or more advanced method for the estimation of false positives on PSM level, like Percolator or the calculation of posterior error probabilities, was externally applied to the PSMs, the FDR calculation performed by PIA  needs not to be executed at all.
+
 
 ## Peptides
+For the peptide level, basically the same options as for the PSM level FDR calculation are given. The only difference is, that the PSMs are merged together into peptides based on the amino acid sequence and, if selected, also the PTM states. Additionally to the search engine scores, the PSM level (combined) FDR score can be used as basic score for the FDR calculation.
 
+Before the merge into peptides and therefore before the peptide level FDR calculation, all PSMs above a PSM level FDR threshold can (and should) be filtered. For this filtering also a basic search engine score, Percolator values or PEPs can be used, if no PSM level FDR calculation was performed or needed.
 
 ## Proteins
