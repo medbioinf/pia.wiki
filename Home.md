@@ -40,7 +40,3 @@ The tutorial as PDF can be downloaded [here](https://github.com/julianu/pia-tuto
 A PIA analysis can be run either using KNIME or the command line. The web-interface is no longer maintained.
 * [[via KNIME|Running PIA via KNIME]]
 * [[via the Command Line Interface|Running PIA via the command line]]
-
-### Dependencies
-* all dependencies are included into the binary download (handled by maven)
-
